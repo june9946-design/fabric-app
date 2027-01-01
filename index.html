@@ -1075,11 +1075,11 @@
           <p class="sub">두 원단을 나란히 펼쳐 한 장으로 찍은 뒤, A(기준)와 B(비교) 원을 각 원단 위에 놓으면 색 차이 ΔE가 나옵니다. 따로 찍은 사진끼리는 조명이 달라 비교할 수 없으니, 꼭 같은 조명에서 한 장으로 찍으세요.</p>
 
           <div class="de-guide">
-            <p class="de-guide-title"><span class="hl">ΔE 1 이하면 같은 색,</span> 2 넘으면 차이 보인다</p>
+            <p class="de-guide-title"><span class="hl">ΔE 2.5 이하면 같은 색 수준,</span> 4 넘으면 차이 보인다</p>
             <div class="de-scale">
-              <div class="de-step same"><span class="de-range">ΔE ≤ 1</span><span class="de-mean">같은 색으로<br />볼 수 있음</span></div>
-              <div class="de-step slight"><span class="de-range">ΔE 1 ~ 2</span><span class="de-mean">미세한 차이<br />자세히 봐야 구분</span></div>
-              <div class="de-step diff"><span class="de-range">ΔE &gt; 2</span><span class="de-mean">차이 보임<br />나란히 놓으면 구분</span></div>
+              <div class="de-step same"><span class="de-range">ΔE ≤ 2.5</span><span class="de-mean">같은 색으로<br />볼 수 있음</span></div>
+              <div class="de-step slight"><span class="de-range">ΔE 2.5 ~ 4</span><span class="de-mean">약간 차이<br />자세히 봐야 구분</span></div>
+              <div class="de-step diff"><span class="de-range">ΔE &gt; 4</span><span class="de-mean">차이 보임<br />나란히 놓으면 구분</span></div>
             </div>
           </div>
 
@@ -1154,7 +1154,7 @@
             </div>
           </div>
 
-          <p class="formula">ΔE*ab = √(ΔL*² + Δa*² + Δb*²) · 대략 기준: 1 이하 거의 동일 · 1~2 미세한 차이 · 2~3.5 눈에 띄는 차이 · 3.5 초과 뚜렷한 차이</p>
+          <p class="formula">ΔE*ab = √(ΔL*² + Δa*² + Δb*²) · 대략 기준: 1.5 이하 거의 동일 · 1.5~2.5 미세한 차이 · 2.5~4 약간 차이 · 4 초과 뚜렷한 차이</p>
           <p class="disclaimer">※ 조명·그림자·폰 자동 보정의 영향을 받는 대략 확인용입니다. 그림자와 반사를 피하고, 두 원단을 같은 방향으로 펼쳐 찍으세요. 분쟁 판정용 수치는 측색기나 시험기관 결과를 쓰세요.</p>
         </div>
       </section>
@@ -2095,17 +2095,17 @@
           var dL = B.lab.L - A.lab.L, da = B.lab.a - A.lab.a, db = B.lab.b - A.lab.b;
           var de = Math.sqrt(dL * dL + da * da + db * db);
           var cls, label;
-          if (de <= 1) { cls = "pass"; label = "거의 동일 — 같은 색으로 볼 수 있는 수준"; }
-          else if (de <= 2) { cls = "pass"; label = "미세한 차이 — 자세히 봐야 구분되는 수준"; }
-          else if (de <= 3.5) { cls = "warn"; label = "눈에 띄는 차이 — 나란히 놓으면 구분되는 수준"; }
-          else if (de <= 5) { cls = "fail"; label = "뚜렷한 차이 — 로트 차이로 문제 될 수 있는 수준"; }
+          if (de <= 1.5) { cls = "pass"; label = "거의 동일 — 같은 색으로 볼 수 있는 수준"; }
+          else if (de <= 2.5) { cls = "pass"; label = "미세한 차이 — 같은 색으로 볼 수 있는 수준"; }
+          else if (de <= 4) { cls = "warn"; label = "약간 차이 — 자세히 보면 구분되는 수준"; }
+          else if (de <= 5.5) { cls = "fail"; label = "뚜렷한 차이 — 로트 차이로 문제 될 수 있는 수준"; }
           else { cls = "fail"; label = "큰 차이 — 다른 색으로 보이는 수준"; }
           var verdict = $("col-verdict");
           verdict.className = "verdict " + cls;
           verdict.innerHTML = "ΔE " + de.toFixed(2) + "<small>" + label + "</small>";
           $("col-cmc").innerHTML =
             "섬유 업계 기준 ΔE CMC(2:1) <b>" + cmc21(A.lab, B.lab).toFixed(2) + "</b>" +
-            " · 1.0 이하면 차이가 작은 편입니다. 거래처 허용 기준과 비교하세요.";
+            " · 1.2 이하면 차이가 작은 편입니다. 거래처 허용 기준과 비교하세요.";
           $("col-dl").textContent = signed2(dL);
           $("col-da").textContent = signed2(da);
           $("col-db").textContent = signed2(db);
