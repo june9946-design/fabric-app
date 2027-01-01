@@ -353,6 +353,74 @@
         font: inherit; font-size: 15px; font-weight: 800;
       }
       .manual-btns input[type="range"] { flex: 1 1 120px; min-width: 110px; accent-color: var(--accent); height: 32px; }
+
+      /* ---- live camera with 1-inch guide square ---- */
+      .live-panel { margin-bottom: 14px; scroll-margin-top: 150px; }
+      .cam-stage { scroll-margin-top: 150px; }
+      .live-panel[hidden] { display: none; }
+      .live-stage {
+        position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 72vh;
+        border-radius: 16px; overflow: hidden; background: #10161c;
+        border: 1px solid var(--line);
+      }
+      .live-stage video {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; display: block;
+      }
+      .live-top {
+        position: absolute; left: 10px; right: 10px; top: 10px; z-index: 3;
+        background: rgba(8, 18, 26, .78); color: #fff; border-radius: 12px;
+        padding: 10px 12px; font-size: 14.5px; font-weight: 700; line-height: 1.5;
+        text-align: center; word-break: keep-all; pointer-events: none;
+      }
+      .live-top .hl { color: #ffd166; }
+      .live-guide {
+        position: absolute; left: 50%; top: 54%; z-index: 2;
+        transform: translate(-50%, -50%);
+        aspect-ratio: 1 / 1;
+        border: 3px solid #14b8c4; outline: 2px solid rgba(255,255,255,.9);
+        box-shadow: 0 0 0 9999px rgba(0,0,0,.34);
+        pointer-events: none;
+      }
+      .live-guide::before, .live-guide::after {
+        content: ""; position: absolute; background: rgba(255,255,255,.45);
+      }
+      .live-guide::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+      .live-guide::after { top: 50%; left: 0; right: 0; height: 1px; }
+      .live-guide .guide-label {
+        position: absolute; left: 50%; top: -38px; transform: translateX(-50%);
+        background: #0e7490; color: #fff; border: 2px solid #fff; border-radius: 999px;
+        padding: 4px 14px; font-size: 14px; font-weight: 800; white-space: nowrap;
+      }
+      .live-guide .guide-corner {
+        position: absolute; width: 26px; height: 26px; border: 4px solid #ffd166;
+      }
+      .live-guide .gc-tl { left: -4px; top: -4px; border-right: 0; border-bottom: 0; }
+      .live-guide .gc-tr { right: -4px; top: -4px; border-left: 0; border-bottom: 0; }
+      .live-guide .gc-bl { left: -4px; bottom: -4px; border-right: 0; border-top: 0; }
+      .live-guide .gc-br { right: -4px; bottom: -4px; border-left: 0; border-top: 0; }
+      .live-size { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+      .live-size span { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .live-size input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); height: 32px; }
+      .live-controls {
+        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+        gap: 12px; margin-top: 10px;
+      }
+      .live-controls .cam-btn { justify-self: start; }
+      .shutter {
+        appearance: none; width: 76px; height: 76px; border-radius: 50%; cursor: pointer;
+        border: 5px solid var(--accent); background: var(--card); padding: 5px;
+      }
+      .shutter i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--accent); }
+      .shutter:active i { opacity: .65; }
+      .shutter:disabled { opacity: .4; cursor: default; }
+      .live-msg {
+        margin: 12px 0 0; background: var(--warn-soft); color: var(--warn-ink);
+        border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; line-height: 1.55;
+      }
+      .live-msg[hidden] { display: none; }
+      .live-fallback { margin-top: 10px; }
+      .live-fallback[hidden] { display: none; }
       @media (max-width: 480px) {
         .cam-results .r-value { font-size: 22px; }
         .cam-btn { flex: 1 1 auto; padding: 10px 10px; font-size: 14.5px; }
@@ -777,9 +845,9 @@
             <div>
               <h3>촬영할 때 원단 옆에 자를 꼭 놓고,<br />사각형 한 변을 자의 <span class="hl">1인치</span>에 맞춰 찍으세요</h3>
               <ol>
-                <li>원단 옆에 자를 놓고 함께 촬영합니다.</li>
-                <li>사진 위 사각형을 끌어서, 한 변이 자의 1인치 구간과 딱 맞게 맞춥니다.</li>
-                <li>아래 ‘실제 크기’는 1인치(25.4mm)로 둡니다. (기본값)</li>
+                <li>원단 옆에 자를 놓습니다.</li>
+                <li>아래 ‘카메라로 촬영’을 누르면 촬영 화면에 사각형이 표시됩니다.</li>
+                <li>폰 거리를 조절해 사각형 한 변이 자의 1인치 구간과 같아지게 맞춘 뒤 셔터를 누릅니다.</li>
               </ol>
               <p class="rule-warn">자 없이 찍으면 사진만으로는 실제 크기를 알 수 없어 밀도 숫자가 틀어집니다.</p>
             </div>
@@ -842,13 +910,39 @@
           </div>
 
           <div class="cam-actions">
-            <label class="cam-btn primary">사진 촬영
-              <input type="file" id="cam-capture" accept="image/*" capture="environment" />
-            </label>
+            <button type="button" class="cam-btn primary" id="cam-live-btn">카메라로 촬영 (사각형 표시)</button>
             <label class="cam-btn">사진 불러오기
               <input type="file" id="cam-upload" accept="image/*" />
             </label>
             <button type="button" class="cam-btn" id="cam-sample">샘플 테스트 (니트 28G)</button>
+          </div>
+
+          <div class="live-panel" id="cam-live" hidden>
+            <div class="live-stage" id="cam-live-stage">
+              <video id="cam-video" autoplay playsinline muted></video>
+              <div class="live-top">자를 원단 옆에 놓고, <span class="hl">사각형 한 변 = 자의 1인치</span>가 되게 폰 거리를 맞추세요</div>
+              <div class="live-guide" id="cam-guide" style="width:66%">
+                <span class="guide-label">한 변 = 1인치</span>
+                <span class="guide-corner gc-tl"></span><span class="guide-corner gc-tr"></span>
+                <span class="guide-corner gc-bl"></span><span class="guide-corner gc-br"></span>
+              </div>
+            </div>
+            <div class="live-size">
+              <span>사각형 크기</span>
+              <input type="range" id="cam-guide-size" min="35" max="92" step="1" value="66" aria-label="촬영 사각형 크기" />
+            </div>
+            <div class="live-controls">
+              <button type="button" class="cam-btn" id="cam-live-cancel">취소</button>
+              <button type="button" class="shutter" id="cam-shutter" aria-label="촬영"><i></i></button>
+              <span></span>
+            </div>
+            <p class="live-msg" id="cam-live-msg" hidden></p>
+            <div class="live-fallback" id="cam-live-fallback" hidden>
+              <label class="cam-btn">기본 카메라로 촬영 (사각형 없음)
+                <input type="file" id="cam-capture" accept="image/*" capture="environment" />
+              </label>
+              <p class="cam-hint">기본 카메라로 찍으면 촬영 중 사각형은 안 보입니다. 찍은 뒤 사진 위 사각형을 자의 1인치에 맞춰 주세요.</p>
+            </div>
           </div>
 
           <div class="cam-stage" id="cam-stage">
@@ -1588,9 +1682,103 @@
             im.src = url;
           }
         }
-        $("cam-capture").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
-        $("cam-upload").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
-        $("cam-sample").addEventListener("click", function () { makeSample(state.mode); });
+        $("cam-capture").addEventListener("change", function (e) { stopLive(); loadFile(e.target.files[0]); e.target.value = ""; });
+        $("cam-upload").addEventListener("change", function (e) { stopLive(); loadFile(e.target.files[0]); e.target.value = ""; });
+        $("cam-sample").addEventListener("click", function () { stopLive(); makeSample(state.mode); });
+
+        /* ---------- live camera: guide square shown while shooting ---------- */
+        var liveStream = null;
+        var guideFrac = 0.66;
+        function liveMsg(text) {
+          var el = $("cam-live-msg");
+          el.textContent = text || "";
+          el.hidden = !text;
+        }
+        function stopLive() {
+          if (liveStream) {
+            liveStream.getTracks().forEach(function (t) { t.stop(); });
+            liveStream = null;
+          }
+          $("cam-video").srcObject = null;
+          $("cam-live").hidden = true;
+        }
+        function liveError(text) {
+          liveMsg(text);
+          $("cam-live-fallback").hidden = false;
+          $("cam-shutter").disabled = true;
+        }
+        function startLive() {
+          var panel = $("cam-live");
+          panel.hidden = false;
+          $("cam-live-fallback").hidden = true;
+          $("cam-shutter").disabled = true;
+          liveMsg("카메라 여는 중… 권한을 묻는 창이 뜨면 ‘허용’을 눌러 주세요.");
+          panel.scrollIntoView({ block: "start" });
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            liveError("이 브라우저에서는 앱 안 카메라를 열 수 없습니다. 아래 기본 카메라로 촬영한 뒤, 사진 위 사각형을 자의 1인치에 맞춰 주세요.");
+            return;
+          }
+          navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1920 } },
+            audio: false
+          }).then(function (stream) {
+            liveStream = stream;
+            var video = $("cam-video");
+            video.srcObject = stream;
+            return video.play();
+          }).then(function () {
+            liveMsg("");
+            $("cam-shutter").disabled = false;
+          }).catch(function () {
+            stopLiveKeepPanel();
+            liveError("카메라를 열지 못했습니다. 카메라 권한을 허용했는지 확인해 주세요. 홈 화면 앱에서 안 열리면 사파리에서 이 페이지를 열어 촬영하거나, 아래 기본 카메라를 써 주세요.");
+          });
+        }
+        function stopLiveKeepPanel() {
+          if (liveStream) {
+            liveStream.getTracks().forEach(function (t) { t.stop(); });
+            liveStream = null;
+          }
+          $("cam-video").srcObject = null;
+        }
+        $("cam-live-btn").addEventListener("click", startLive);
+        $("cam-live-cancel").addEventListener("click", stopLive);
+        $("cam-guide-size").addEventListener("input", function (e) {
+          guideFrac = parseFloat(e.target.value) / 100;
+          $("cam-guide").style.width = e.target.value + "%";
+        });
+        $("cam-shutter").addEventListener("click", function () {
+          var video = $("cam-video");
+          var vw = video.videoWidth, vh = video.videoHeight;
+          if (!vw || !vh) return;
+          var liveStage = $("cam-live-stage");
+          var W = liveStage.clientWidth, H = liveStage.clientHeight;
+          /* map the on-screen guide square back into the full camera frame (object-fit: cover) */
+          var scale = Math.max(W / vw, H / vh);
+          var offX = (W - vw * scale) / 2, offY = (H - vh * scale) / 2;
+          var guideTopFrac = 0.54;
+          var cxv = (W / 2 - offX) / scale;
+          var cyv = (H * guideTopFrac - offY) / scale;
+          var sizeV = guideFrac * W / scale;
+          var cap = Math.min(1, 1800 / Math.max(vw, vh));
+          imgCanvas.width = Math.round(vw * cap);
+          imgCanvas.height = Math.round(vh * cap);
+          imgCanvas.getContext("2d").drawImage(video, 0, 0, imgCanvas.width, imgCanvas.height);
+          stage.style.aspectRatio = imgCanvas.width + " / " + imgCanvas.height;
+          state.isSample = false;
+          state.box = { cx: cxv / vw, cy: cyv / vh, size: sizeV / vw };
+          state.box.size = Math.min(state.box.size, 0.98, 0.98 * imgCanvas.height / imgCanvas.width);
+          clampCenter(imgCanvas.width, imgCanvas.height);
+          stopLive();
+          setPreset(25.4);
+          setRotation(0);
+          resetManual();
+          $("cam-source").textContent = "촬영한 사진 · 사각형 한 변 = 1인치";
+          $("cam-hint").textContent = "촬영 완료: 맞춘 사각형 그대로 분석했습니다. 자와 어긋났으면 사각형을 끌거나 모서리를 끌어 미세 조정하세요.";
+          analyze();
+          stage.scrollIntoView({ block: "center" });
+        });
+        window.addEventListener("pagehide", stopLive);
 
         /* ---------- controls ---------- */
         function setPreset(mm) {
@@ -1739,6 +1927,8 @@
           btn.addEventListener("click", function () {
             if (btn.getAttribute("data-target") === "panel-camera") {
               requestAnimationFrame(drawOverlay);
+            } else {
+              stopLive();
             }
           });
         });
