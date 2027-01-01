@@ -424,6 +424,29 @@
       .live-fallback { margin-top: 10px; }
       .live-fallback[hidden] { display: none; }
       /* ---- color value comparison ---- */
+      .de-guide {
+        margin: 0 0 16px; padding: 16px;
+        border: 2px solid var(--accent); border-radius: 16px; background: var(--accent-soft);
+      }
+      .de-guide-title {
+        margin: 0 0 12px; text-align: center;
+        font-size: clamp(17px, 4.6vw, 21px); font-weight: 800; line-height: 1.4;
+        letter-spacing: -.01em; word-break: keep-all;
+      }
+      .de-guide-title .hl { color: var(--accent); }
+      .de-scale { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+      .de-step { border-radius: 12px; padding: 10px 6px; text-align: center; word-break: keep-all; }
+      .de-step .de-range { display: block; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+      .de-step .de-mean { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; line-height: 1.4; }
+      .de-step.same { background: var(--pass-soft); color: var(--pass); }
+      .de-step.slight { background: var(--warn-soft); color: var(--warn-ink); }
+      .de-step.diff { background: var(--fail-soft); color: var(--fail); }
+      @media (max-width: 420px) {
+        .de-guide { padding: 14px 12px; }
+        .de-scale { gap: 6px; }
+        .de-step .de-range { font-size: 14.5px; }
+        .de-step .de-mean { font-size: 12px; }
+      }
       .col-stage {
         position: relative; width: 100%; aspect-ratio: 3 / 2;
         border-radius: 16px; overflow: hidden; background: #20262c;
@@ -1043,6 +1066,15 @@
         <div class="card">
           <h2>컬러값 비교 (ΔE)</h2>
           <p class="sub">두 원단을 나란히 펼쳐 한 장으로 찍은 뒤, A(기준)와 B(비교) 원을 각 원단 위에 놓으면 색 차이 ΔE가 나옵니다. 따로 찍은 사진끼리는 조명이 달라 비교할 수 없으니, 꼭 같은 조명에서 한 장으로 찍으세요.</p>
+
+          <div class="de-guide">
+            <p class="de-guide-title"><span class="hl">ΔE 1 이하면 같은 색,</span> 2 넘으면 차이 보인다</p>
+            <div class="de-scale">
+              <div class="de-step same"><span class="de-range">ΔE ≤ 1</span><span class="de-mean">같은 색으로<br />볼 수 있음</span></div>
+              <div class="de-step slight"><span class="de-range">ΔE 1 ~ 2</span><span class="de-mean">미세한 차이<br />자세히 봐야 구분</span></div>
+              <div class="de-step diff"><span class="de-range">ΔE &gt; 2</span><span class="de-mean">차이 보임<br />나란히 놓으면 구분</span></div>
+            </div>
+          </div>
 
           <div class="cam-actions">
             <label class="cam-btn primary">카메라로 촬영
