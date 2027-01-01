@@ -226,6 +226,55 @@
         border-radius: 14px; padding: 16px; font-size: 14.5px; font-weight: 700; line-height: 1.6; text-align: center;
       }
       /* ---- camera density measurement ---- */
+      .cam-rule {
+        display: grid; grid-template-columns: 1fr 320px; gap: 18px; align-items: center;
+        margin: 0 0 18px; padding: 18px;
+        border: 2px solid var(--accent); border-radius: 16px; background: var(--accent-soft);
+      }
+      .cam-rule h3 {
+        margin: 0 0 10px; font-size: clamp(21px, 5.5vw, 26px); font-weight: 800;
+        line-height: 1.32; letter-spacing: -.02em; word-break: keep-all;
+      }
+      .cam-rule ol, .cam-rule .rule-warn { word-break: keep-all; }
+      .cam-rule h3 .hl { color: var(--accent); }
+      .cam-rule ol { margin: 0; padding-left: 22px; font-size: 15.5px; font-weight: 600; line-height: 1.6; }
+      .cam-rule ol li + li { margin-top: 4px; }
+      .cam-rule .rule-warn { margin: 12px 0 0; font-size: 15px; font-weight: 800; line-height: 1.55; color: var(--fail); }
+      .cam-example { margin: 0; }
+      .cam-example svg {
+        display: block; width: 100%; height: auto; border-radius: 16px;
+        background: #33506b; box-shadow: var(--shadow);
+      }
+      .cam-example figcaption {
+        margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--muted);
+        text-align: center; line-height: 1.5;
+      }
+      .cam-example svg text { font-family: inherit; }
+      .cam-example .ex-ruler { fill: #f3e9c8; stroke: #b8a86b; stroke-width: 1.5; }
+      .cam-example .ex-ruler-shadow { fill: rgba(0, 0, 0, .28); }
+      .cam-example .ex-tick { stroke: #4a4230; stroke-width: 1.4; }
+      .cam-example .ex-tick.major { stroke-width: 2.4; }
+      .cam-example .ex-guide { stroke: #ffd166; stroke-width: 2.5; stroke-dasharray: 5 4; }
+      .cam-example .ex-guide-dot { fill: #ffd166; stroke: #fff; stroke-width: 1.5; }
+      .cam-example .ex-box-outer { fill: none; stroke: rgba(255, 255, 255, .95); stroke-width: 6; }
+      .cam-example .ex-box { fill: rgba(20, 184, 196, .08); stroke: #0e7490; stroke-width: 3; }
+      .cam-example .ex-line-v { stroke: #2563eb; stroke-width: 1.6; opacity: .7; }
+      .cam-example .ex-line-h { stroke: #dc2626; stroke-width: 1.6; opacity: .6; }
+      .cam-example .ex-handle { fill: #0e7490; stroke: #fff; stroke-width: 3; }
+      .cam-example .ex-handle-line { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+      .cam-example .ex-pill { fill: rgba(10, 20, 30, .78); }
+      .cam-example .ex-rec { fill: #ff4d4d; }
+      .cam-example .ex-frame { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 3; stroke-linecap: round; }
+      .cam-example .ex-shutter-outer { fill: none; stroke: #fff; stroke-width: 3.5; }
+      .cam-example .ex-shutter-inner { fill: rgba(255, 255, 255, .92); }
+      .cam-example .ex-num { fill: #33301f; font-size: 15px; font-weight: 800; }
+      .cam-example .ex-unit { fill: #6b6248; font-size: 11.5px; font-weight: 700; }
+      .cam-example .ex-label { fill: #fff; font-size: 14.5px; font-weight: 800; }
+      .cam-example .ex-cam { fill: #fff; font-size: 13px; font-weight: 800; }
+      @media (max-width: 640px) {
+        .cam-rule { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+        .cam-example { max-width: 380px; width: 100%; margin: 0 auto; }
+      }
       .cam-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
       .cam-btn {
         appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -304,25 +353,6 @@
         font: inherit; font-size: 15px; font-weight: 800;
       }
       .manual-btns input[type="range"] { flex: 1 1 120px; min-width: 110px; accent-color: var(--accent); height: 32px; }
-      .record-save {
-        appearance: none; width: 100%; min-height: 50px; border-radius: 12px; cursor: pointer;
-        border: 0; background: var(--accent); color: var(--accent-ink);
-        font: inherit; font-size: 15.5px; font-weight: 800;
-      }
-      .record-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
-      .record-list li {
-        display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-        border: 1px solid var(--line); border-radius: 14px; padding: 14px;
-      }
-      .record-list .rec-main { min-width: 0; }
-      .record-list .rec-title { font-weight: 800; font-size: 15px; overflow-wrap: anywhere; }
-      .record-list .rec-detail { margin-top: 3px; color: var(--muted); font-size: 13.5px; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-      .record-del {
-        appearance: none; flex: none; min-height: 40px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
-        border: 1.5px solid var(--line); background: var(--input-bg); color: var(--fail);
-        font: inherit; font-size: 13.5px; font-weight: 700;
-      }
-      .record-empty { margin: 14px 2px 0; color: var(--muted); font-size: 14px; }
       @media (max-width: 480px) {
         .cam-results .r-value { font-size: 22px; }
         .cam-btn { flex: 1 1 auto; padding: 10px 10px; font-size: 14.5px; }
@@ -743,6 +773,69 @@
           <h2>카메라 밀도 측정</h2>
           <p class="sub">원단 사진 위 측정 박스의 한 변을 실제 크기에 맞추면, 반복 조직을 분석해 밀도를 대략 측정합니다. 파란선이 WPI·EPI, 빨간선이 CPI·PPI 인식선입니다.</p>
 
+          <div class="cam-rule">
+            <div>
+              <h3>촬영할 때 원단 옆에 자를 꼭 놓고,<br />사각형 한 변을 자의 <span class="hl">1인치</span>에 맞춰 찍으세요</h3>
+              <ol>
+                <li>원단 옆에 자를 놓고 함께 촬영합니다.</li>
+                <li>사진 위 사각형을 끌어서, 한 변이 자의 1인치 구간과 딱 맞게 맞춥니다.</li>
+                <li>아래 ‘실제 크기’는 1인치(25.4mm)로 둡니다. (기본값)</li>
+              </ol>
+              <p class="rule-warn">자 없이 찍으면 사진만으로는 실제 크기를 알 수 없어 밀도 숫자가 틀어집니다.</p>
+            </div>
+            <figure class="cam-example">
+              <svg viewBox="0 0 360 320" role="img" aria-label="예시 촬영 화면: 원단 옆에 자를 놓고, 사각형 한 변을 자의 0에서 1인치 구간과 같은 길이로 맞춘 모습">
+                <defs>
+                  <linearGradient id="ex-fabric" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#496b8a" />
+                    <stop offset="1" stop-color="#2e4a63" />
+                  </linearGradient>
+                  <pattern id="ex-knit" width="14" height="12" patternUnits="userSpaceOnUse">
+                    <path d="M1 2 L7 10 L13 2" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2" />
+                    <path d="M1 8 L7 14 L13 8" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2" />
+                  </pattern>
+                  <clipPath id="ex-clip"><rect x="0" y="0" width="360" height="320" rx="18" /></clipPath>
+                </defs>
+                <g clip-path="url(#ex-clip)">
+                  <rect x="0" y="0" width="360" height="320" fill="url(#ex-fabric)" />
+                  <rect x="0" y="0" width="360" height="320" fill="url(#ex-knit)" />
+                  <!-- ruler beside the fabric: 0 at x=70, 1 inch at x=190 -->
+                  <rect class="ex-ruler-shadow" x="20" y="50" width="324" height="46" rx="5" />
+                  <rect class="ex-ruler" x="18" y="46" width="324" height="46" rx="5" />
+                  <path class="ex-tick major" d="M70 46v24M190 46v24M310 46v24" />
+                  <path class="ex-tick" d="M25 46v10M40 46v14M55 46v10M85 46v10M100 46v14M115 46v10M130 46v18M145 46v10M160 46v14M175 46v10M205 46v10M220 46v14M235 46v10M250 46v18M265 46v10M280 46v14M295 46v10M325 46v10" />
+                  <text class="ex-unit" x="34" y="84" text-anchor="middle">inch</text>
+                  <text class="ex-num" x="70" y="86" text-anchor="middle">0</text>
+                  <text class="ex-num" x="190" y="86" text-anchor="middle">1</text>
+                  <text class="ex-num" x="310" y="86" text-anchor="middle">2</text>
+                  <!-- guides from the 0 / 1 inch ticks down to the square corners -->
+                  <path class="ex-guide" d="M70 94v20M190 94v20" />
+                  <circle class="ex-guide-dot" cx="70" cy="94" r="3.5" />
+                  <circle class="ex-guide-dot" cx="190" cy="94" r="3.5" />
+                  <!-- measurement square: one side spans x=70 to x=190, exactly 1 inch -->
+                  <path class="ex-line-v" d="M85 116v120M100 116v120M115 116v120M130 116v120M145 116v120M160 116v120M175 116v120" />
+                  <path class="ex-line-h" d="M70 131h120M70 146h120M70 161h120M70 176h120M70 191h120M70 206h120M70 221h120" />
+                  <rect class="ex-box-outer" x="70" y="116" width="120" height="120" />
+                  <rect class="ex-box" x="70" y="116" width="120" height="120" />
+                  <circle class="ex-handle" cx="190" cy="236" r="11" />
+                  <path class="ex-handle-line" d="M185 241 L195 231 M189 241 L195 235" />
+                  <rect class="ex-pill" x="70" y="246" width="180" height="30" rx="15" />
+                  <text class="ex-label" x="160" y="266" text-anchor="middle">사각형 한 변 = 1인치</text>
+                  <!-- camera screen chrome -->
+                  <rect class="ex-pill" x="22" y="15" width="94" height="23" rx="11.5" />
+                  <circle class="ex-rec" cx="37" cy="26.5" r="4.5" />
+                  <text class="ex-cam" x="47" y="31">촬영 예시</text>
+                  <rect class="ex-pill" x="300" y="15" width="38" height="23" rx="11.5" />
+                  <text class="ex-cam" x="319" y="31" text-anchor="middle">1×</text>
+                  <path class="ex-frame" d="M12 36V22Q12 12 22 12h14M324 12h14q10 0 10 10v14M348 284v14q0 10-10 10h-14M36 308H22q-10 0-10-10v-14" />
+                  <circle class="ex-shutter-outer" cx="180" cy="295" r="16" />
+                  <circle class="ex-shutter-inner" cx="180" cy="295" r="11.5" />
+                </g>
+              </svg>
+              <figcaption>예시 촬영 화면 — 자의 0~1인치 구간과 사각형 한 변이 같은 길이입니다.</figcaption>
+            </figure>
+          </div>
+
           <div class="seg wide" id="cam-mode" role="group" aria-label="측정 모드">
             <button type="button" data-mode="knit" aria-pressed="true">니트 (WPI / CPI / 게이지)</button>
             <button type="button" data-mode="woven" aria-pressed="false">우븐 (EPI / PPI)</button>
@@ -763,7 +856,7 @@
             <canvas id="cam-overlay"></canvas>
             <span class="cam-source" id="cam-source">샘플 · 니트 28G</span>
           </div>
-          <p class="cam-hint" id="cam-hint">측정 박스를 드래그해 이동하고, 오른쪽 아래 모서리를 끌어 크기를 맞추세요. 박스 한 변이 아래 실제 크기와 같아지도록 원단 위 기준물(자·카드 등)에 맞추는 것이 핵심입니다.</p>
+          <p class="cam-hint" id="cam-hint">사각형을 드래그해 이동하고, 오른쪽 아래 모서리를 끌어 크기를 맞추세요. 사각형 한 변이 사진 속 자의 1인치 구간과 딱 맞아야 합니다.</p>
 
           <p class="cam-label">측정 박스 한 변의 실제 크기</p>
           <div class="chip-row" id="cam-presets" role="group" aria-label="실제 크기 프리셋">
@@ -843,23 +936,6 @@
           </div>
 
           <p class="disclaimer">※ 카메라 측정은 대략적인 수치 확인용입니다. 블랙·기모 원단과 초고밀도(32G~40G 니트, 100×80 이상 우븐)는 스마트폰 클립온 확대경과 균일한 조명이 필요합니다.</p>
-        </div>
-
-        <div class="card">
-          <h3>측정 기록</h3>
-          <div class="grid2">
-            <label class="field">
-              <span>품번</span>
-              <input type="text" id="cam-rec-item" placeholder="예: UNIQ-2601" autocomplete="off" />
-            </label>
-            <label class="field">
-              <span>메모</span>
-              <input type="text" id="cam-rec-memo" placeholder="예: BK, 확대경 사용" autocomplete="off" />
-            </label>
-          </div>
-          <button type="button" class="record-save" id="cam-rec-save">현재 측정값 저장</button>
-          <ul class="record-list" id="cam-rec-list"></ul>
-          <p class="record-empty" id="cam-rec-empty">저장된 측정 기록이 없습니다.</p>
         </div>
       </section>
 
@@ -1079,11 +1155,6 @@
         var $ = function (id) { return document.getElementById(id); };
         function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
         function fmt1(v) { return isFinite(v) ? v.toFixed(1) : "—"; }
-        function esc(s) {
-          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
-            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-          });
-        }
 
         var STRUCTURES = {
           knit: [
@@ -1115,7 +1186,7 @@
         };
 
         var stage = $("cam-stage"), imgCanvas = $("cam-img"), overlay = $("cam-overlay");
-        var DEFAULT_HINT = "측정 박스를 드래그해 이동하고, 오른쪽 아래 모서리를 끌어 크기를 맞추세요. 박스 한 변이 아래 실제 크기와 같아지도록 원단 위 기준물(자·카드 등)에 맞추는 것이 핵심입니다.";
+        var DEFAULT_HINT = "사각형을 드래그해 이동하고, 오른쪽 아래 모서리를 끌어 크기를 맞추세요. 사각형 한 변이 사진 속 자의 1인치 구간과 딱 맞아야 합니다.";
 
         function structure() {
           var list = STRUCTURES[state.mode];
@@ -1663,68 +1734,6 @@
         overlay.addEventListener("pointerup", endDrag);
         overlay.addEventListener("pointercancel", endDrag);
 
-        /* ---------- records (localStorage) ---------- */
-        var REC_KEY = "fabric-app-measurements-v1";
-        function loadRecords() {
-          try {
-            var arr = JSON.parse(localStorage.getItem(REC_KEY) || "[]");
-            return Array.isArray(arr) ? arr : [];
-          } catch (err) { return []; }
-        }
-        function saveRecords(arr) {
-          try { localStorage.setItem(REC_KEY, JSON.stringify(arr)); } catch (err) { /* storage unavailable */ }
-        }
-        function renderRecords() {
-          var records = loadRecords();
-          var list = $("cam-rec-list");
-          $("cam-rec-empty").style.display = records.length ? "none" : "";
-          list.innerHTML = records.map(function (rec, idx) {
-            var d = new Date(rec.ts);
-            var when = (d.getMonth() + 1) + "/" + d.getDate() + " " +
-              String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-            var detail = when + " · " + esc(rec.modeLabel) + " " + esc(rec.structureLabel) +
-              " · " + esc(rec.aLabel) + " " + fmt1(rec.a) + " · " + esc(rec.bLabel) + " " + fmt1(rec.b) +
-              (rec.extra ? " · " + esc(rec.extra) : "") +
-              (rec.memo ? "<br>" + esc(rec.memo) : "");
-            return '<li><div class="rec-main"><div class="rec-title">' + esc(rec.item || "(품번 없음)") +
-              '</div><div class="rec-detail">' + detail + '</div></div>' +
-              '<button type="button" class="record-del" data-idx="' + idx + '">삭제</button></li>';
-          }).join("");
-          list.querySelectorAll(".record-del").forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              var arr = loadRecords();
-              arr.splice(parseInt(btn.getAttribute("data-idx"), 10), 1);
-              saveRecords(arr);
-              renderRecords();
-            });
-          });
-        }
-        $("cam-rec-save").addEventListener("click", function () {
-          if (!isFinite(adjusted("a")) || !isFinite(adjusted("b"))) return;
-          var names = state.mode === "knit" ? { a: "WPI", b: "CPI" } : { a: "EPI", b: "PPI" };
-          var extra = "";
-          if (state.mode === "knit") {
-            var g = gaugeEstimate();
-            extra = g ? "추정 " + g.snapped + "G" : "";
-          } else {
-            extra = "합계 " + fmt1(adjusted("a") + adjusted("b"));
-          }
-          var records = loadRecords();
-          records.unshift({
-            ts: Date.now(),
-            item: $("cam-rec-item").value.trim(),
-            memo: $("cam-rec-memo").value.trim(),
-            modeLabel: state.mode === "knit" ? "니트" : "우븐",
-            structureLabel: structure().label,
-            aLabel: names.a, bLabel: names.b,
-            a: adjusted("a"), b: adjusted("b"),
-            extra: extra
-          });
-          saveRecords(records);
-          $("cam-rec-memo").value = "";
-          renderRecords();
-        });
-
         /* ---------- init ---------- */
         document.querySelectorAll("nav.menu button").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -1735,7 +1744,6 @@
         });
         window.addEventListener("resize", drawOverlay);
         renderStructures();
-        renderRecords();
         makeSample("knit");
       })();
     </script>
