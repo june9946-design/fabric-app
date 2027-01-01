@@ -338,21 +338,6 @@
       .conf.high { background: var(--pass-soft); color: var(--pass); }
       .conf.mid { background: var(--warn-soft); color: var(--warn-ink); }
       .conf.low { background: var(--fail-soft); color: var(--fail); }
-      .manual { margin-top: 16px; border-top: 1px dashed var(--line); padding-top: 14px; display: grid; gap: 16px; }
-      .manual-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
-      .manual-head b { font-size: 14.5px; }
-      .manual-head .axis-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
-      .reset-btn {
-        appearance: none; border: 0; background: transparent; color: var(--accent);
-        font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px 2px;
-      }
-      .manual-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-      .manual-btns button {
-        appearance: none; min-width: 48px; min-height: 42px; padding: 8px 10px; border-radius: 10px; cursor: pointer;
-        border: 1.5px solid var(--line); background: var(--input-bg); color: var(--ink);
-        font: inherit; font-size: 15px; font-weight: 800;
-      }
-      .manual-btns input[type="range"] { flex: 1 1 120px; min-width: 110px; accent-color: var(--accent); height: 32px; }
 
       /* ---- live camera with 1-inch guide square ---- */
       .live-panel { margin-bottom: 14px; scroll-margin-top: 150px; }
@@ -1000,35 +985,6 @@
             </div>
           </div>
 
-          <div class="manual">
-            <div class="manual-row">
-              <div class="manual-head">
-                <b><span class="axis-dot" style="background:#2563eb"></span><span id="cam-manual-a-label">WPI 수동 보정</span></b>
-                <button type="button" class="reset-btn" id="cam-reset-a">자동값으로</button>
-              </div>
-              <div class="manual-btns">
-                <button type="button" data-axis="a" data-op="half">÷2</button>
-                <button type="button" data-axis="a" data-op="minus">−1</button>
-                <button type="button" data-axis="a" data-op="plus">+1</button>
-                <button type="button" data-axis="a" data-op="double">×2</button>
-                <input type="range" id="cam-slider-a" aria-label="WPI 미세 보정 슬라이더" />
-              </div>
-            </div>
-            <div class="manual-row">
-              <div class="manual-head">
-                <b><span class="axis-dot" style="background:#dc2626"></span><span id="cam-manual-b-label">CPI 수동 보정</span></b>
-                <button type="button" class="reset-btn" id="cam-reset-b">자동값으로</button>
-              </div>
-              <div class="manual-btns">
-                <button type="button" data-axis="b" data-op="half">÷2</button>
-                <button type="button" data-axis="b" data-op="minus">−1</button>
-                <button type="button" data-axis="b" data-op="plus">+1</button>
-                <button type="button" data-axis="b" data-op="double">×2</button>
-                <input type="range" id="cam-slider-b" aria-label="CPI 미세 보정 슬라이더" />
-              </div>
-            </div>
-          </div>
-
           <p class="disclaimer">※ 카메라 측정은 대략적인 수치 확인용입니다. 블랙·기모 원단과 초고밀도(32G~40G 니트, 100×80 이상 우븐)는 스마트폰 클립온 확대경과 균일한 조명이 필요합니다.</p>
         </div>
       </section>
@@ -1255,12 +1211,12 @@
             { id: "single", label: "싱글 저지", factor: 1.43, note: "싱글 저지: 추정 게이지 = WPI ÷ 1.43 으로 환산합니다. 수축 상태에 따라 오차가 있을 수 있습니다." },
             { id: "interlock", label: "인터록", factor: 1.33, note: "인터록: 추정 게이지 = WPI ÷ 1.33 으로 환산합니다." },
             { id: "rib", label: "립 1×1", factor: 0.72, note: "립 1×1: 보이는 립(골) 수를 세는 기준이라 추정 게이지 = WPI ÷ 0.72 로 환산합니다." },
-            { id: "pk", label: "PK", factor: 1.35, note: "PK(피케): 추정 게이지 = WPI ÷ 1.35 로 환산합니다. 벌집 무늬가 잡히면 ÷2 보정을 해보세요." }
+            { id: "pk", label: "PK", factor: 1.35, note: "PK(피케): 추정 게이지 = WPI ÷ 1.35 로 환산합니다. 벌집 무늬 주기가 잡히면 실제보다 적게 나올 수 있습니다." }
           ],
           woven: [
             { id: "plain", label: "평직", factor: null, note: "평직: 경사(EPI)·위사(PPI)를 그대로 읽습니다." },
-            { id: "twill", label: "능직(트윌)", factor: null, note: "능직: 사선 무늬 주기가 잡히면 인식선이 실제 실 수보다 적게 나올 수 있습니다. ×2 보정을 확인하세요." },
-            { id: "oxford", label: "옥스포드/캔버스", factor: null, note: "옥스포드/캔버스: 쌍사로 짜인 경우 인식선이 쌍 단위로 잡힐 수 있습니다. 실제 EPI는 ×2일 수 있으니 실을 눈으로 확인하세요." }
+            { id: "twill", label: "능직(트윌)", factor: null, note: "능직: 사선 무늬 주기가 잡히면 인식선이 실제 실 수보다 적게 나올 수 있습니다." },
+            { id: "oxford", label: "옥스포드/캔버스", factor: null, note: "옥스포드/캔버스: 쌍사로 짜인 경우 인식선이 쌍 단위로 잡힐 수 있습니다. 실제 EPI는 두 배일 수 있으니 실을 눈으로 확인하세요." }
           ]
         };
         var COMMON_GAUGES = [7, 9, 12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 40];
@@ -1275,8 +1231,7 @@
           box: { cx: 0.5, cy: 0.5, size: 2 / 3 },
           raw: { a: NaN, b: NaN },
           conf: { a: NaN, b: NaN },
-          phase: { a: 0, b: 0 },
-          manual: { a: { factor: 1, offset: 0 }, b: { factor: 1, offset: 0 } }
+          phase: { a: 0, b: 0 }
         };
 
         var stage = $("cam-stage"), imgCanvas = $("cam-img"), overlay = $("cam-overlay");
@@ -1288,10 +1243,6 @@
           return list[0];
         }
         function boxInches() { return state.presetMm / 25.4; }
-        function adjusted(axis) {
-          var m = state.manual[axis];
-          return state.raw[axis] * m.factor + m.offset;
-        }
         function toDisplay(perInch) { return state.unit === "cm" ? perInch / 2.54 : perInch; }
         function axisNames() {
           if (state.mode === "knit") {
@@ -1305,18 +1256,14 @@
         }
         function gaugeEstimate() {
           var f = structure().factor;
-          if (!f || !isFinite(adjusted("a"))) return null;
-          var raw = adjusted("a") / f;
+          if (!f || !isFinite(state.raw.a)) return null;
+          var raw = state.raw.a / f;
           var snapped = COMMON_GAUGES[0], best = Infinity;
           COMMON_GAUGES.forEach(function (g) {
             var d = Math.abs(Math.log(g / raw));
             if (d < best) { best = d; snapped = g; }
           });
           return { raw: raw, snapped: snapped };
-        }
-        function resetManual() {
-          state.manual.a = { factor: 1, offset: 0 };
-          state.manual.b = { factor: 1, offset: 0 };
         }
 
         /* ---------- rendering ---------- */
@@ -1332,7 +1279,7 @@
             btn.addEventListener("click", function () {
               state.structureId = s.id;
               renderStructures();
-              renderResults(false);
+              renderResults();
             });
             wrap.appendChild(btn);
           });
@@ -1345,29 +1292,16 @@
           el.className = "conf " + (conf >= 70 ? "high" : conf >= 45 ? "mid" : "low");
         }
 
-        function syncSlider(axis) {
-          var slider = $(axis === "a" ? "cam-slider-a" : "cam-slider-b");
-          var adj = toDisplay(adjusted(axis));
-          if (!isFinite(adj) || adj <= 0) { slider.disabled = true; return; }
-          slider.disabled = false;
-          slider.min = Math.max(1, adj * 0.35).toFixed(1);
-          slider.max = (adj * 2.4).toFixed(1);
-          slider.step = state.unit === "cm" ? "0.2" : "0.5";
-          slider.value = adj;
-        }
-
-        function renderResults(updateSliders) {
+        function renderResults() {
           var names = axisNames();
           $("cam-a-label").textContent = names.a;
           $("cam-b-label").textContent = names.b;
           $("cam-a-unit").textContent = names.aUnit;
           $("cam-b-unit").textContent = names.bUnit;
-          $("cam-a-value").textContent = fmt1(toDisplay(adjusted("a")));
-          $("cam-b-value").textContent = fmt1(toDisplay(adjusted("b")));
+          $("cam-a-value").textContent = fmt1(toDisplay(state.raw.a));
+          $("cam-b-value").textContent = fmt1(toDisplay(state.raw.b));
           confBadge($("cam-a-conf"), state.conf.a);
           confBadge($("cam-b-conf"), state.conf.b);
-          $("cam-manual-a-label").textContent = names.a + " 수동 보정";
-          $("cam-manual-b-label").textContent = names.b + " 수동 보정";
           if (state.mode === "knit") {
             var g = gaugeEstimate();
             $("cam-c-label").textContent = "추정 게이지";
@@ -1376,14 +1310,13 @@
             $("cam-c-conf").textContent = g ? "계산 " + g.raw.toFixed(1) + "G" : "—";
             $("cam-c-conf").className = "conf";
           } else {
-            var total = adjusted("a") + adjusted("b");
+            var total = state.raw.a + state.raw.b;
             $("cam-c-label").textContent = "합계 밀도";
             $("cam-c-value").textContent = fmt1(toDisplay(total));
             $("cam-c-unit").textContent = state.unit === "cm" ? "EPI+PPI / cm" : "EPI+PPI / inch";
             $("cam-c-conf").textContent = structure().label;
             $("cam-c-conf").className = "conf";
           }
-          if (updateSliders) { syncSlider("a"); syncSlider("b"); }
         }
 
         function drawOverlay() {
@@ -1407,7 +1340,7 @@
           ctx.rect(-boxPx / 2, -boxPx / 2, boxPx, boxPx);
           ctx.clip();
           [["a", "#2563eb", true], ["b", "#dc2626", false]].forEach(function (cfg) {
-            var adj = adjusted(cfg[0]);
+            var adj = state.raw[cfg[0]];
             if (!isFinite(adj) || adj <= 0) return;
             var total = adj * boxInches();
             var spacingFrac = 1 / total;
@@ -1579,7 +1512,7 @@
               state.conf[cfg[0]] = NaN;
             }
           });
-          renderResults(true);
+          renderResults();
           drawOverlay();
         }
 
@@ -1649,7 +1582,6 @@
           state.box = { cx: 0.5, cy: 0.5, size: 2 / 3 };
           setPreset(25.4);
           setRotation(0);
-          resetManual();
           analyze();
         }
 
@@ -1667,8 +1599,7 @@
             state.box = { cx: 0.5, cy: 0.5, size: fit };
             $("cam-source").textContent = file.name || "촬영한 사진";
             $("cam-hint").textContent = DEFAULT_HINT;
-            resetManual();
-            analyze();
+              analyze();
           }
           if (window.createImageBitmap) {
             createImageBitmap(file, { imageOrientation: "from-image" }).then(function (bmp) {
@@ -1772,7 +1703,6 @@
           stopLive();
           setPreset(25.4);
           setRotation(0);
-          resetManual();
           $("cam-source").textContent = "촬영한 사진 · 사각형 한 변 = 1인치";
           $("cam-hint").textContent = "촬영 완료: 맞춘 사각형 그대로 분석했습니다. 자와 어긋났으면 사각형을 끌거나 모서리를 끌어 미세 조정하세요.";
           analyze();
@@ -1819,8 +1749,7 @@
             });
             $("cam-sample").textContent = mode === "knit" ? "샘플 테스트 (니트 28G)" : "샘플 테스트 (우븐 평직)";
             renderStructures();
-            resetManual();
-            if (state.isSample) makeSample(mode);
+              if (state.isSample) makeSample(mode);
             else analyze();
           });
         });
@@ -1831,45 +1760,13 @@
             $("cam-unit").querySelectorAll("button").forEach(function (b) {
               b.setAttribute("aria-pressed", b === btn ? "true" : "false");
             });
-            renderResults(true);
+            renderResults();
           });
         });
 
         $("cam-contrast").addEventListener("click", function () {
           var on = imgCanvas.classList.toggle("contrast");
           $("cam-contrast").setAttribute("aria-pressed", on ? "true" : "false");
-        });
-
-        /* manual correction */
-        document.querySelectorAll(".manual-btns button[data-op]").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            var axis = btn.getAttribute("data-axis"), op = btn.getAttribute("data-op");
-            var m = state.manual[axis];
-            var step = state.unit === "cm" ? 2.54 : 1;
-            if (op === "half") { m.factor /= 2; m.offset /= 2; }
-            else if (op === "double") { m.factor *= 2; m.offset *= 2; }
-            else if (op === "minus") m.offset -= step;
-            else if (op === "plus") m.offset += step;
-            renderResults(true);
-            drawOverlay();
-          });
-        });
-        [["a", "cam-slider-a"], ["b", "cam-slider-b"]].forEach(function (cfg) {
-          $(cfg[1]).addEventListener("input", function (e) {
-            var targetDisplay = parseFloat(e.target.value);
-            var targetPerInch = state.unit === "cm" ? targetDisplay * 2.54 : targetDisplay;
-            if (isFinite(state.raw[cfg[0]]) && state.raw[cfg[0]] > 0) {
-              state.manual[cfg[0]] = { factor: targetPerInch / state.raw[cfg[0]], offset: 0 };
-              renderResults(false);
-              drawOverlay();
-            }
-          });
-        });
-        $("cam-reset-a").addEventListener("click", function () {
-          state.manual.a = { factor: 1, offset: 0 }; renderResults(true); drawOverlay();
-        });
-        $("cam-reset-b").addEventListener("click", function () {
-          state.manual.b = { factor: 1, offset: 0 }; renderResults(true); drawOverlay();
         });
 
         /* ---------- box drag / resize ---------- */
