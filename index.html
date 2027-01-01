@@ -103,16 +103,32 @@
       /* ---- menu ---- */
       nav.menu {
         position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10;
-        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px;
         padding: 10px 0 12px;
         background: linear-gradient(var(--bg) 82%, transparent);
       }
+      /* 7 tabs in two rows: 1–4 on top, 5–7 below */
+      nav.menu button:nth-child(-n+4) { grid-column: span 3; }
+      nav.menu button:nth-child(n+5) { grid-column: span 4; }
       nav.menu button {
         appearance: none; border: 1px solid var(--line); background: var(--card);
         color: var(--ink); border-radius: 14px; min-height: 52px;
-        font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+        font: inherit; font-size: 15px; font-weight: 700; letter-spacing: -.01em; cursor: pointer;
         display: flex; align-items: center; justify-content: center; gap: 7px;
         padding: 8px 4px; box-shadow: var(--shadow);
+      }
+      @media (max-width: 560px) {
+        nav.menu { gap: 6px; }
+        nav.menu button { font-size: 13.5px; gap: 5px; padding: 8px 2px; }
+        nav.menu button span.no { width: 18px; height: 18px; font-size: 10.5px; }
+      }
+      @media (max-width: 400px) {
+        nav.menu button { font-size: 12.5px; gap: 4px; }
+        nav.menu button span.no { width: 16px; height: 16px; }
+      }
+      @media (max-width: 340px) {
+        nav.menu button { font-size: 11.5px; }
+        nav.menu button span.no { width: 15px; height: 15px; }
       }
       nav.menu button .no {
         font-size: 11px; font-weight: 800; color: var(--accent);
@@ -197,6 +213,7 @@
         font-size: 30px; font-weight: 800; letter-spacing: .04em;
       }
       .verdict.pass { background: var(--pass-soft); color: var(--pass); }
+      .verdict.warn { background: var(--warn-soft); color: var(--warn-ink); }
       .verdict.fail { background: var(--fail-soft); color: var(--fail); }
       .verdict small { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: 0; margin-top: 4px; opacity: .85; }
 
@@ -406,6 +423,38 @@
       .live-msg[hidden] { display: none; }
       .live-fallback { margin-top: 10px; }
       .live-fallback[hidden] { display: none; }
+      /* ---- color value comparison ---- */
+      .col-stage {
+        position: relative; width: 100%; aspect-ratio: 3 / 2;
+        border-radius: 16px; overflow: hidden; background: #20262c;
+        border: 1px solid var(--line); touch-action: none; user-select: none; -webkit-user-select: none;
+      }
+      #col-img { display: block; width: 100%; height: 100%; }
+      #col-overlay { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: none; }
+      .col-swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+      .col-swatch { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .col-swatch .sw-block { height: 64px; }
+      .col-swatch .sw-body { padding: 12px 14px; }
+      .col-swatch .sw-name {
+        font-size: 13px; font-weight: 800; margin-bottom: 5px;
+        display: flex; align-items: center; gap: 6px;
+      }
+      .sw-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+      .sw-dot.a { background: #2563eb; }
+      .sw-dot.b { background: #dc2626; }
+      .col-swatch .sw-hex { font-size: 20px; font-weight: 800; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+      .col-swatch .sw-line { font-size: 13.5px; color: var(--muted); font-weight: 600; line-height: 1.65; font-variant-numeric: tabular-nums; }
+      .col-swatch .sw-line b { color: var(--ink); }
+      .results.three { grid-template-columns: repeat(3, 1fr); }
+      .results.three .r-value { font-size: 23px; }
+      @media (max-width: 420px) {
+        .col-swatches { gap: 8px; }
+        .col-swatch .sw-body { padding: 10px; }
+        .col-swatch .sw-hex { font-size: 17px; }
+        .col-swatch .sw-line { font-size: 12.5px; }
+        .results.three .r-value { font-size: 20px; }
+      }
+
       @media (max-width: 480px) {
         .cam-results .r-value { font-size: 22px; }
         .cam-btn { flex: 1 1 auto; padding: 10px 10px; font-size: 14.5px; }
@@ -430,7 +479,8 @@
         <button role="tab" aria-selected="false" data-target="panel-swatch"><span class="no">3</span>스와치</button>
         <button role="tab" aria-selected="false" data-target="panel-4point"><span class="no">4</span>4포인트</button>
         <button role="tab" aria-selected="false" data-target="panel-shrink"><span class="no">5</span>수축·토크</button>
-        <button role="tab" aria-selected="false" data-target="panel-camera"><span class="no">6</span>카메라</button>
+        <button role="tab" aria-selected="false" data-target="panel-camera"><span class="no">6</span>밀도/게이지</button>
+        <button role="tab" aria-selected="false" data-target="panel-color"><span class="no">7</span>컬러값비교</button>
       </nav>
 
       <!-- 1. 가격 -->
@@ -820,10 +870,10 @@
         </div>
       </section>
 
-      <!-- 6. 카메라 -->
+      <!-- 6. 밀도/게이지 -->
       <section class="panel" id="panel-camera">
         <div class="card">
-          <h2>카메라 밀도 측정</h2>
+          <h2>밀도 / 게이지 측정</h2>
           <p class="sub">원단 사진 위 측정 박스의 한 변을 실제 크기에 맞추면, 반복 조직을 분석해 밀도를 대략 측정합니다. 파란선이 WPI·EPI, 빨간선이 CPI·PPI 인식선입니다.</p>
 
           <div class="cam-rule">
@@ -984,7 +1034,89 @@
             </div>
           </div>
 
-          <p class="disclaimer">※ 카메라 측정은 대략적인 수치 확인용입니다. 기모 원단과 초고밀도 원단은 측정이 어려울 수도 있습니다.</p>
+          <p class="disclaimer">※ 사진 측정은 대략적인 수치 확인용입니다. 기모 원단과 초고밀도 원단은 측정이 어려울 수도 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 7. 컬러값비교 -->
+      <section class="panel" id="panel-color">
+        <div class="card">
+          <h2>컬러값 비교 (ΔE)</h2>
+          <p class="sub">두 원단을 나란히 펼쳐 한 장으로 찍은 뒤, A(기준)와 B(비교) 원을 각 원단 위에 놓으면 색 차이 ΔE가 나옵니다. 따로 찍은 사진끼리는 조명이 달라 비교할 수 없으니, 꼭 같은 조명에서 한 장으로 찍으세요.</p>
+
+          <div class="cam-actions">
+            <label class="cam-btn primary">카메라로 촬영
+              <input type="file" id="col-capture" accept="image/*" capture="environment" />
+            </label>
+            <label class="cam-btn">사진 불러오기
+              <input type="file" id="col-upload" accept="image/*" />
+            </label>
+            <button type="button" class="cam-btn" id="col-sample">샘플 테스트</button>
+          </div>
+
+          <div class="col-stage" id="col-stage">
+            <canvas id="col-img" width="960" height="640"></canvas>
+            <canvas id="col-overlay"></canvas>
+            <span class="cam-source" id="col-source">샘플 · 네이비 두 로트</span>
+          </div>
+          <p class="cam-hint" id="col-hint">샘플 테스트: ΔE 약 2.6 · CMC(2:1) 약 1.8이 나오면 정상입니다. A·B 원을 끌어서 각 원단 위에 놓으세요.</p>
+
+          <p class="cam-label">지점 선택 (사진을 누르면 선택된 지점이 이동합니다)</p>
+          <div class="seg wide" id="col-select" role="group" aria-label="측정 지점 선택">
+            <button type="button" data-key="A" aria-pressed="true">A 기준 지점</button>
+            <button type="button" data-key="B" aria-pressed="false">B 비교 지점</button>
+          </div>
+
+          <div class="live-size">
+            <span>측정 범위</span>
+            <input type="range" id="col-radius" min="25" max="110" step="5" value="55" aria-label="측정 범위 크기" />
+            <span id="col-radius-val">보통</span>
+          </div>
+
+          <div class="col-swatches">
+            <div class="col-swatch">
+              <div class="sw-block" id="col-a-block" style="background:#264066"></div>
+              <div class="sw-body">
+                <div class="sw-name"><span class="sw-dot a"></span>A 기준</div>
+                <div class="sw-hex" id="col-a-hex">—</div>
+                <div class="sw-line" id="col-a-rgb"></div>
+                <div class="sw-line" id="col-a-lab"></div>
+              </div>
+            </div>
+            <div class="col-swatch">
+              <div class="sw-block" id="col-b-block" style="background:#2c466c"></div>
+              <div class="sw-body">
+                <div class="sw-name"><span class="sw-dot b"></span>B 비교</div>
+                <div class="sw-hex" id="col-b-hex">—</div>
+                <div class="sw-line" id="col-b-rgb"></div>
+                <div class="sw-line" id="col-b-lab"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verdict" id="col-verdict">—</div>
+          <p class="ref-line" id="col-cmc"></p>
+
+          <div class="results compact three" style="margin-top:14px">
+            <div class="result">
+              <div class="r-label">ΔL* 밝기</div>
+              <div class="r-value" id="col-dl">—</div>
+              <div class="r-unit" id="col-dl-note"></div>
+            </div>
+            <div class="result">
+              <div class="r-label">Δa* 붉은기</div>
+              <div class="r-value" id="col-da">—</div>
+              <div class="r-unit" id="col-da-note"></div>
+            </div>
+            <div class="result">
+              <div class="r-label">Δb* 노란기</div>
+              <div class="r-value" id="col-db">—</div>
+              <div class="r-unit" id="col-db-note"></div>
+            </div>
+          </div>
+
+          <p class="formula">ΔE*ab = √(ΔL*² + Δa*² + Δb*²) · 대략 기준: 1 이하 거의 동일 · 1~2 미세한 차이 · 2~3.5 눈에 띄는 차이 · 3.5 초과 뚜렷한 차이</p>
+          <p class="disclaimer">※ 조명·그림자·폰 자동 보정의 영향을 받는 대략 확인용입니다. 그림자와 반사를 피하고, 두 원단을 같은 방향으로 펼쳐 찍으세요. 분쟁 판정용 수치는 측색기나 시험기관 결과를 쓰세요.</p>
         </div>
       </section>
 
@@ -1831,6 +1963,328 @@
         window.addEventListener("resize", drawOverlay);
         renderStructures();
         makeSample("knit");
+      })();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+        function signed1(v) { return (v < 0 ? "−" : "") + Math.abs(v).toFixed(1); }
+        function signed2(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2); }
+
+        var stage = $("col-stage"), imgCanvas = $("col-img"), overlay = $("col-overlay");
+        var markers = { A: { x: 0.25, y: 0.5 }, B: { x: 0.75, y: 0.5 } };
+        var COLORS = { A: "#2563eb", B: "#dc2626" };
+        var LABELS = { A: "A 기준", B: "B 비교" };
+        var selected = "A";
+        var radiusFrac = 0.055;
+        var cached = null;
+        var DEFAULT_HINT = "A·B 원을 끌어서 각 원단 위에 놓으세요. 원을 누르지 않고 사진을 누르면 선택된 지점이 그 자리로 이동합니다. 그림자·반사·접힌 부분은 피하세요.";
+
+        /* ---------- color math: sRGB -> linear -> XYZ (D65) -> CIELAB ---------- */
+        var LIN = [];
+        for (var i = 0; i < 256; i++) {
+          var c = i / 255;
+          LIN.push(c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+        }
+        function encode(v) {
+          v = clamp(v, 0, 1);
+          var s = v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+          return Math.round(s * 255);
+        }
+        function labFromLinear(r, g, b) {
+          var x = r * 0.4124564 + g * 0.3575761 + b * 0.1804375;
+          var y = r * 0.2126729 + g * 0.7151522 + b * 0.0721750;
+          var z = r * 0.0193339 + g * 0.1191920 + b * 0.9503041;
+          function f(t) { return t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116; }
+          var fx = f(x / 0.95047), fy = f(y), fz = f(z / 1.08883);
+          return { L: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) };
+        }
+        /* ΔE CMC(2:1), the textile-industry weighting; A is the reference */
+        function cmc21(ref, smp) {
+          var C1 = Math.hypot(ref.a, ref.b), C2 = Math.hypot(smp.a, smp.b);
+          var dL = smp.L - ref.L, dC = C2 - C1;
+          var dH2 = Math.max(0, Math.pow(smp.a - ref.a, 2) + Math.pow(smp.b - ref.b, 2) - dC * dC);
+          var SL = ref.L < 16 ? 0.511 : 0.040975 * ref.L / (1 + 0.01765 * ref.L);
+          var SC = 0.0638 * C1 / (1 + 0.0131 * C1) + 0.638;
+          var F = Math.sqrt(Math.pow(C1, 4) / (Math.pow(C1, 4) + 1900));
+          var h = Math.atan2(ref.b, ref.a) * 180 / Math.PI;
+          if (h < 0) h += 360;
+          var T = (h >= 164 && h <= 345)
+            ? 0.56 + Math.abs(0.2 * Math.cos((h + 168) * Math.PI / 180))
+            : 0.36 + Math.abs(0.4 * Math.cos((h + 35) * Math.PI / 180));
+          var SH = SC * (F * T + 1 - F);
+          return Math.sqrt(Math.pow(dL / (2 * SL), 2) + Math.pow(dC / SC, 2) + dH2 / (SH * SH));
+        }
+
+        /* average the sampling circle in linear RGB so texture/shading integrates properly */
+        function sampleMarker(m) {
+          if (!cached) return null;
+          var W = cached.width, H = cached.height, data = cached.data;
+          var cx = m.x * W, cy = m.y * H, r = Math.max(4, radiusFrac * W);
+          var step = Math.max(1, Math.floor(r / 30));
+          var sr = 0, sg = 0, sb = 0, n = 0;
+          for (var y = Math.floor(cy - r); y <= cy + r; y += step) {
+            if (y < 0 || y >= H) continue;
+            for (var x = Math.floor(cx - r); x <= cx + r; x += step) {
+              if (x < 0 || x >= W) continue;
+              var dx = x - cx, dy = y - cy;
+              if (dx * dx + dy * dy > r * r) continue;
+              var idx = (y * W + x) * 4;
+              sr += LIN[data[idx]]; sg += LIN[data[idx + 1]]; sb += LIN[data[idx + 2]];
+              n++;
+            }
+          }
+          if (!n) return null;
+          var lr = sr / n, lg = sg / n, lb = sb / n;
+          return { rgb: [encode(lr), encode(lg), encode(lb)], lab: labFromLinear(lr, lg, lb) };
+        }
+
+        function render() {
+          var A = sampleMarker(markers.A), B = sampleMarker(markers.B);
+          if (!A || !B) return;
+          [["a", A], ["b", B]].forEach(function (cfg) {
+            var s = cfg[1];
+            var hex = "#" + s.rgb.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join("").toUpperCase();
+            $("col-" + cfg[0] + "-block").style.background = hex;
+            $("col-" + cfg[0] + "-hex").textContent = hex;
+            $("col-" + cfg[0] + "-rgb").innerHTML = "RGB <b>" + s.rgb.join(" · ") + "</b>";
+            $("col-" + cfg[0] + "-lab").innerHTML =
+              "L* <b>" + s.lab.L.toFixed(1) + "</b> · a* <b>" + signed1(s.lab.a) + "</b> · b* <b>" + signed1(s.lab.b) + "</b>";
+          });
+          var dL = B.lab.L - A.lab.L, da = B.lab.a - A.lab.a, db = B.lab.b - A.lab.b;
+          var de = Math.sqrt(dL * dL + da * da + db * db);
+          var cls, label;
+          if (de <= 1) { cls = "pass"; label = "거의 동일 — 같은 색으로 볼 수 있는 수준"; }
+          else if (de <= 2) { cls = "pass"; label = "미세한 차이 — 자세히 봐야 구분되는 수준"; }
+          else if (de <= 3.5) { cls = "warn"; label = "눈에 띄는 차이 — 나란히 놓으면 구분되는 수준"; }
+          else if (de <= 5) { cls = "fail"; label = "뚜렷한 차이 — 로트 차이로 문제 될 수 있는 수준"; }
+          else { cls = "fail"; label = "큰 차이 — 다른 색으로 보이는 수준"; }
+          var verdict = $("col-verdict");
+          verdict.className = "verdict " + cls;
+          verdict.innerHTML = "ΔE " + de.toFixed(2) + "<small>" + label + "</small>";
+          $("col-cmc").innerHTML =
+            "섬유 업계 기준 ΔE CMC(2:1) <b>" + cmc21(A.lab, B.lab).toFixed(2) + "</b>" +
+            " · 1.0 이하면 차이가 작은 편입니다. 거래처 허용 기준과 비교하세요.";
+          $("col-dl").textContent = signed2(dL);
+          $("col-da").textContent = signed2(da);
+          $("col-db").textContent = signed2(db);
+          $("col-dl-note").textContent = dL > 0.3 ? "B가 더 밝음" : dL < -0.3 ? "B가 더 어두움" : "밝기 비슷";
+          $("col-da-note").textContent = da > 0.3 ? "B에 붉은기" : da < -0.3 ? "B에 녹색기" : "붉은기 비슷";
+          $("col-db-note").textContent = db > 0.3 ? "B에 노란기" : db < -0.3 ? "B에 파란기" : "노란기 비슷";
+        }
+
+        /* ---------- overlay markers ---------- */
+        function roundRectPath(ctx, x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+        }
+        function drawOverlay() {
+          var w = stage.clientWidth, h = stage.clientHeight;
+          if (!w || !h) return;
+          var dpr = window.devicePixelRatio || 1;
+          if (overlay.width !== Math.round(w * dpr) || overlay.height !== Math.round(h * dpr)) {
+            overlay.width = Math.round(w * dpr);
+            overlay.height = Math.round(h * dpr);
+          }
+          var ctx = overlay.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          var r = Math.max(14, radiusFrac * w);
+          ["A", "B"].forEach(function (key) {
+            var cx = markers[key].x * w, cy = markers[key].y * h;
+            var isSel = key === selected;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,255,.10)";
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,.95)";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = COLORS[key];
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            if (isSel) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, r + 7, 0, Math.PI * 2);
+              ctx.strokeStyle = COLORS[key];
+              ctx.lineWidth = 2;
+              ctx.setLineDash([6, 5]);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+            ctx.fillStyle = COLORS[key];
+            ctx.fill();
+            ctx.strokeStyle = "#fff";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+            /* label pill above the circle, kept inside the stage */
+            ctx.font = "800 13px Pretendard, -apple-system, sans-serif";
+            var text = LABELS[key];
+            var tw = ctx.measureText(text).width + 20;
+            var lx = clamp(cx - tw / 2, 6, w - tw - 6);
+            var ly = cy - r - 36;
+            if (ly < 6) ly = cy + r + 10;
+            roundRectPath(ctx, lx, ly, tw, 26, 13);
+            ctx.fillStyle = COLORS[key];
+            ctx.fill();
+            ctx.strokeStyle = "rgba(255,255,255,.95)";
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = "#fff";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text, lx + tw / 2, ly + 13.5);
+          });
+        }
+
+        /* ---------- image input ---------- */
+        function refreshCache() {
+          cached = imgCanvas.getContext("2d", { willReadFrequently: true })
+            .getImageData(0, 0, imgCanvas.width, imgCanvas.height);
+        }
+        function makeSample() {
+          var W = 960, H = 640;
+          imgCanvas.width = W; imgCanvas.height = H;
+          stage.style.aspectRatio = W + " / " + H;
+          var ctx = imgCanvas.getContext("2d");
+          var img = ctx.createImageData(W, H);
+          var baseA = [38, 64, 102], baseB = [44, 70, 108];
+          for (var y = 0; y < H; y++) {
+            for (var x = 0; x < W; x++) {
+              var base = x < W / 2 ? baseA : baseB;
+              var weave = 1 + 0.045 * Math.sin(2 * Math.PI * x / 6)
+                        + 0.045 * Math.sin(2 * Math.PI * y / 6)
+                        + ((x * 31 + y * 17) % 9 - 4) * 0.006;
+              var seam = Math.abs(x - W / 2) < 3 ? 0.72 : 1;
+              var idx = (y * W + x) * 4;
+              for (var k = 0; k < 3; k++) {
+                img.data[idx + k] = clamp(Math.round(base[k] * weave * seam), 0, 255);
+              }
+              img.data[idx + 3] = 255;
+            }
+          }
+          ctx.putImageData(img, 0, 0);
+          markers.A = { x: 0.25, y: 0.5 };
+          markers.B = { x: 0.75, y: 0.5 };
+          $("col-source").textContent = "샘플 · 네이비 두 로트";
+          $("col-hint").textContent = "샘플 테스트: ΔE 약 2.6 · CMC(2:1) 약 1.8이 나오면 정상입니다. A·B 원을 끌어서 각 원단 위에 놓으세요.";
+          refreshCache();
+          render();
+          drawOverlay();
+        }
+        function loadFile(file, sourceLabel) {
+          if (!file) return;
+          function drawSource(source, w, h) {
+            var scale = Math.min(1, 1800 / Math.max(w, h));
+            imgCanvas.width = Math.round(w * scale);
+            imgCanvas.height = Math.round(h * scale);
+            imgCanvas.getContext("2d").drawImage(source, 0, 0, imgCanvas.width, imgCanvas.height);
+            stage.style.aspectRatio = imgCanvas.width + " / " + imgCanvas.height;
+            markers.A = { x: 0.28, y: 0.5 };
+            markers.B = { x: 0.72, y: 0.5 };
+            $("col-source").textContent = sourceLabel || file.name || "불러온 사진";
+            $("col-hint").textContent = DEFAULT_HINT;
+            refreshCache();
+            render();
+            drawOverlay();
+          }
+          if (window.createImageBitmap) {
+            createImageBitmap(file, { imageOrientation: "from-image" }).then(function (bmp) {
+              drawSource(bmp, bmp.width, bmp.height);
+            }).catch(function () { loadViaImg(); });
+          } else loadViaImg();
+          function loadViaImg() {
+            var url = URL.createObjectURL(file);
+            var im = new Image();
+            im.onload = function () { drawSource(im, im.naturalWidth, im.naturalHeight); URL.revokeObjectURL(url); };
+            im.src = url;
+          }
+        }
+        $("col-capture").addEventListener("change", function (e) { loadFile(e.target.files[0], "촬영한 사진"); e.target.value = ""; });
+        $("col-upload").addEventListener("change", function (e) { loadFile(e.target.files[0]); e.target.value = ""; });
+        $("col-sample").addEventListener("click", makeSample);
+
+        /* ---------- controls ---------- */
+        function setSelected(key) {
+          selected = key;
+          $("col-select").querySelectorAll("button").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.getAttribute("data-key") === key ? "true" : "false");
+          });
+          drawOverlay();
+        }
+        $("col-select").querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () { setSelected(btn.getAttribute("data-key")); });
+        });
+        $("col-radius").addEventListener("input", function (e) {
+          var v = parseFloat(e.target.value);
+          radiusFrac = v / 1000;
+          $("col-radius-val").textContent = v < 40 ? "작게" : v <= 75 ? "보통" : "크게";
+          drawOverlay();
+          render();
+        });
+
+        /* ---------- marker drag ---------- */
+        var dragKey = null, rafPending = false;
+        function scheduleRender() {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(function () { rafPending = false; render(); });
+        }
+        function stagePoint(e) {
+          var rect = stage.getBoundingClientRect();
+          return { x: e.clientX - rect.left, y: e.clientY - rect.top, w: rect.width, h: rect.height };
+        }
+        function moveMarker(key, p) {
+          markers[key].x = clamp(p.x / p.w, 0.01, 0.99);
+          markers[key].y = clamp(p.y / p.h, 0.01, 0.99);
+          drawOverlay();
+          scheduleRender();
+        }
+        overlay.addEventListener("pointerdown", function (e) {
+          var p = stagePoint(e);
+          var best = null, bestDist = Infinity;
+          ["A", "B"].forEach(function (key) {
+            var d = Math.hypot(p.x - markers[key].x * p.w, p.y - markers[key].y * p.h);
+            if (d < bestDist) { bestDist = d; best = key; }
+          });
+          dragKey = bestDist <= Math.max(38, radiusFrac * p.w) ? best : selected;
+          setSelected(dragKey);
+          moveMarker(dragKey, p);
+          overlay.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        overlay.addEventListener("pointermove", function (e) {
+          if (dragKey) moveMarker(dragKey, stagePoint(e));
+        });
+        function endDrag() {
+          if (!dragKey) return;
+          dragKey = null;
+          render();
+        }
+        overlay.addEventListener("pointerup", endDrag);
+        overlay.addEventListener("pointercancel", endDrag);
+
+        /* ---------- init ---------- */
+        document.querySelectorAll("nav.menu button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (btn.getAttribute("data-target") === "panel-color") {
+              requestAnimationFrame(drawOverlay);
+            }
+          });
+        });
+        window.addEventListener("resize", drawOverlay);
+        makeSample();
       })();
     </script>
   </body>
