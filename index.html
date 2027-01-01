@@ -36,6 +36,12 @@
         --warn-soft: #fdf3e0;
         --warn-ink: #8a5a00;
         --input-bg: #f7f9fb;
+        --menu-bg: #173a56;
+        --menu-line: #173a56;
+        --menu-ink: #ffffff;
+        --menu-no: #a8d8e0;
+        --menu-sel: #0d6e7e;
+        --menu-sel-line: #0a5a67;
         --shadow: 0 1px 3px rgba(20, 50, 79, .08), 0 8px 24px rgba(20, 50, 79, .05);
       }
       @media (prefers-color-scheme: dark) {
@@ -56,6 +62,12 @@
           --warn-soft: #3a2c10;
           --warn-ink: #f2c66d;
           --input-bg: #101a24;
+          --menu-bg: #1d3448;
+          --menu-line: #2c4a63;
+          --menu-ink: #e8f2f8;
+          --menu-no: #8fd0dd;
+          --menu-sel: #17879a;
+          --menu-sel-line: #2aa7ba;
           --shadow: 0 1px 3px rgba(0,0,0,.4);
         }
       }
@@ -110,36 +122,21 @@
       /* 7 tabs in two rows: 1–4 on top, 5–7 below */
       nav.menu button:nth-child(-n+4) { grid-column: span 3; }
       nav.menu button:nth-child(n+5) { grid-column: span 4; }
-      /* each tab carries its own color: tinted when idle, solid when selected */
-      nav.menu button:nth-child(1) { --tab: #0e7490; --tab-soft: #dcf0f4; --tab-line: #9fcbd6; }
-      nav.menu button:nth-child(2) { --tab: #1d4ed8; --tab-soft: #dbe7fd; --tab-line: #a9c2f5; }
-      nav.menu button:nth-child(3) { --tab: #6d28d9; --tab-soft: #e9defc; --tab-line: #c4a8f2; }
-      nav.menu button:nth-child(4) { --tab: #b45309; --tab-soft: #fbe8cd; --tab-line: #ecc48f; }
-      nav.menu button:nth-child(5) { --tab: #be185d; --tab-soft: #fbdce8; --tab-line: #f0a8c4; }
-      nav.menu button:nth-child(6) { --tab: #047857; --tab-soft: #d3f0e2; --tab-line: #94d3b8; }
-      nav.menu button:nth-child(7) { --tab: #a21caf; --tab-soft: #f6dcf8; --tab-line: #e3a6e8; }
-      @media (prefers-color-scheme: dark) {
-        nav.menu button:nth-child(1) { --tab-soft: #0e2f3a; --tab-line: #1d5568; --tab-ink: #38bcd4; }
-        nav.menu button:nth-child(2) { --tab-soft: #16294d; --tab-line: #2c4a85; --tab-ink: #7aa5ff; }
-        nav.menu button:nth-child(3) { --tab-soft: #2a1a4d; --tab-line: #4c3385; --tab-ink: #b794f6; }
-        nav.menu button:nth-child(4) { --tab-soft: #3d2a10; --tab-line: #6e4e1e; --tab-ink: #f2b04d; }
-        nav.menu button:nth-child(5) { --tab-soft: #3d1626; --tab-line: #6e2c47; --tab-ink: #f27aa9; }
-        nav.menu button:nth-child(6) { --tab-soft: #103529; --tab-line: #1f5c44; --tab-ink: #3ecf97; }
-        nav.menu button:nth-child(7) { --tab-soft: #36123c; --tab-line: #5f2668; --tab-ink: #e879f9; }
-      }
+      /* all tabs share one dark color, set apart from the light content cards below;
+         only the selected tab shifts to the accent teal */
       nav.menu button {
-        appearance: none; border: 1.5px solid var(--tab-line); background: var(--tab-soft);
-        color: var(--ink); border-radius: 14px; min-height: 58px;
+        appearance: none; border: 1.5px solid var(--menu-line); background: var(--menu-bg);
+        color: var(--menu-ink); border-radius: 14px; min-height: 58px;
         font: inherit; font-size: 16px; font-weight: 800; letter-spacing: -.01em; cursor: pointer;
         display: flex; align-items: center; justify-content: center; gap: 7px;
         padding: 8px 4px; box-shadow: var(--shadow); white-space: nowrap;
       }
       nav.menu button .no {
         font-size: 25px; font-weight: 900; line-height: 1; flex: none;
-        color: var(--tab-ink, var(--tab)); font-variant-numeric: tabular-nums;
+        color: var(--menu-no); font-variant-numeric: tabular-nums;
       }
       nav.menu button[aria-selected="true"] {
-        background: var(--tab); color: #fff; border-color: var(--tab);
+        background: var(--menu-sel); color: #fff; border-color: var(--menu-sel-line);
       }
       nav.menu button[aria-selected="true"] .no { color: #fff; }
       @media (max-width: 560px) {
